@@ -18,17 +18,17 @@ class Graph {
 public:
     explicit Graph(int vertices) : V(vertices), adj(vertices) {}
 
-    void addEdge(int u, int v) {   // undirected edge
+    void addEdge(int u, int v) {   
         adj[u].push_back(v);
         adj[v].push_back(u);
     }
 
-    // Breadth-First Search: visits vertices level by level using a queue.
+
     void BFS(int start) {
         vector<bool> visited(V, false);
         queue<int> q;
 
-        visited[start] = true;     // mark when enqueued so a vertex is never queued twice
+        visited[start] = true;    
         q.push(start);
 
         while (!q.empty()) {
@@ -46,7 +46,7 @@ public:
         cout << "\n";
     }
 
-    // Depth-First Search: goes as deep as possible before backtracking (recursion = stack).
+
     void DFS(int start) {
         vector<bool> visited(V, false);
         dfsHelper(start, visited);
